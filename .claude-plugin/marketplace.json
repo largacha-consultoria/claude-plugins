@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "largacha",
+  "description": "Plugins da Largacha Consultoria para clientes e colaboradores",
+  "owner": {
+    "name": "Largacha Consultoria"
+  },
+  "plugins": [
+    {
+      "name": "largacha",
+      "description": "Liga o seu Claude à porta da Largacha do seu engajamento",
+      "source": "./plugins/largacha",
+      "category": "productivity"
+    }
+  ]
+}

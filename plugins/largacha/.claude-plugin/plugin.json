@@ -1,0 +1,31 @@
+{
+  "name": "largacha",
+  "version": "0.1.0",
+  "description": "Liga o seu Claude à porta da Largacha do seu engajamento. A credencial pedida na ativação fica no armazenamento seguro da sua máquina, nunca em arquivo.",
+  "author": {
+    "name": "Largacha Consultoria"
+  },
+  "homepage": "https://github.com/largacha-consultoria/claude-plugins",
+  "repository": "https://github.com/largacha-consultoria/claude-plugins",
+  "userConfig": {
+    "engajamento": {
+      "type": "string",
+      "title": "Engajamento",
+      "description": "Código curto do seu engajamento, informado pela Largacha.",
+      "required": true
+    },
+    "access_client_id": {
+      "type": "string",
+      "title": "Client ID",
+      "description": "Client ID da sua credencial de acesso (termina em .access), informado pela Largacha.",
+      "required": true
+    },
+    "access_client_secret": {
+      "type": "string",
+      "title": "Client Secret",
+      "description": "Client Secret da sua credencial de acesso, informado pela Largacha pelo cofre. Cole só o valor, sem o rótulo.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
