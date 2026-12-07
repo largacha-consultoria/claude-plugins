@@ -1,6 +1,6 @@
 # Plugins da Largacha para o Claude
 
-Marketplace de plugins do Claude Code mantido pela Largacha Consultoria. Hoje tem um plugin, `largacha`, que liga o seu Claude à porta da Largacha do seu engajamento: um servidor MCP remoto em `porta.largacha.com.br`, atrás de controle de acesso.
+Marketplace de plugins do Claude Code mantido pela Largacha Consultoria. Hoje tem um plugin, `largacha`, que liga o seu Claude à porta da Largacha do seu engajamento: um servidor MCP remoto em `porta.largacha.com.br`, atrás de controle de acesso. Pela porta você pede ajustes no sistema que a Largacha mantém para você e acompanha a sua fila.
 
 O pacote não guarda nenhuma credencial. Na ativação o Claude pede três valores, que a Largacha entrega pelo cofre:
 
@@ -10,7 +10,23 @@ O pacote não guarda nenhuma credencial. Na ativação o Claude pede três valor
 | Client ID | identificador da sua credencial (termina em `.access`) |
 | Client Secret | segredo da sua credencial; fica no armazenamento seguro da sua máquina, nunca em arquivo |
 
-## Instalar
+## Pelo conector, no app do Claude (caminho principal)
+
+O jeito mais simples: um cadastro na tela, sem terminal. Vale para o chat e, pela sua conta, também para a aba Code. Em Settings › Connectors, adicione um conector customizado:
+
+| Campo | Valor |
+|---|---|
+| URL | `https://porta.largacha.com.br/e/<engajamento>/mcp` |
+| Sign-in | API key, enviada como custom header `CF-Access-Client-Secret`, com o Client Secret |
+| Header extra | `CF-Access-Client-Id`, com o Client ID |
+
+No conector, o Client Secret fica guardado na sua conta do Claude, não na sua máquina. Use o conector ou o plugin, não os dois: com os dois ativos, as mesmas ferramentas aparecem duas vezes.
+
+## Pelo plugin, no Claude Code
+
+O plugin traz também a skill `pedir-ajuste`, que ensina o Claude a montar o pedido. Nele o Client Secret fica no armazenamento seguro da sua máquina.
+
+### Instalar
 
 No Claude Code (terminal, aba Code do app desktop ou VS Code):
 
@@ -34,12 +50,12 @@ e o segredo por stdin, sem passar por histórico do shell (copie o Client Secret
 pbpaste | python3 -c 'import json,sys; print(json.dumps({"access_client_secret": sys.stdin.read().strip()}))' | claude plugin configure largacha@largacha --values-stdin
 ```
 
-## Se não conectar
+### Se não conectar
 
 - Cole só o valor do Client Secret. Copiado do painel com o rótulo (`CF-Access-Client-Secret: ...`), ele é recusado como credencial errada.
 - Depois de uma falha, o Claude pode marcar o servidor como "precisa de login" e não tentar de novo. Reinicie a sessão do Claude depois de corrigir a credencial.
 
-## Atualizar
+### Atualizar
 
 ```
 claude plugin marketplace update largacha

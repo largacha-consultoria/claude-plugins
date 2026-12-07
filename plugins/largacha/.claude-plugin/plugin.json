@@ -1,6 +1,6 @@
 {
   "name": "largacha",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Liga o seu Claude à porta da Largacha do seu engajamento. A credencial pedida na ativação fica no armazenamento seguro da sua máquina, nunca em arquivo.",
   "author": {
     "name": "Largacha Consultoria"
