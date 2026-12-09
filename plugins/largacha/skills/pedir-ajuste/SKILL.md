@@ -1,13 +1,23 @@
 ---
 name: pedir-ajuste
-description: Monta e envia um pedido de ajuste para a Largacha pela porta do engajamento (tool `pedir_ajuste`). Use quando a pessoa quiser pedir uma mudança numa tela do sistema que a Largacha mantém para ela, como "quero que essa coluna venha antes", "muda o texto desse botão", "pede pra Largacha ajustar a tela de pedidos", ou perguntar quantos ajustes tem abertos. Responde em pt-BR.
+description: Pede, acompanha, corrige, aprova e descarta ajustes no sistema que a Largacha mantém para a pessoa, pela porta do engajamento (tools `pedir_ajuste`, `ver_andamento`, `corrigir_ajuste`, `aprovar_ajuste`, `descartar_ajuste`). Use quando a pessoa quiser mudar uma tela ("quero que essa coluna venha antes", "muda o texto desse botão", "pede pra Largacha ajustar a tela de pedidos"), perguntar como andam os pedidos ou quantos estão abertos, ou disser que um ajuste no ambiente de desenvolvimento está certo, errado ou não serve mais. Responde em pt-BR.
 ---
 
-# Pedir um ajuste à Largacha
+# Ajustes com a Largacha
 
-A tool `pedir_ajuste` (servidor `porta`) registra o pedido na fila de ajustes da pessoa. Quando o ajuste fica pronto, ela confere no ambiente de desenvolvimento e aprova ou descarta.
+Pelo servidor `porta`, a pessoa pede ajustes de tela no sistema que a Largacha mantém para ela. Cada pedido vira trabalho da equipe da Largacha; quando fica pronto, aparece no ambiente de desenvolvimento, separado do ambiente de validação. Lá a pessoa confere e, por aqui, aprova, pede correção ou descarta.
 
-## Monte o pedido antes de chamar
+| Quando a pessoa quer | Tool |
+|---|---|
+| pedir uma mudança numa tela | `pedir_ajuste` |
+| saber como andam os pedidos, ou achar o número de um | `ver_andamento` |
+| mudar um ajuste que já está no ambiente de desenvolvimento | `corrigir_ajuste` |
+| dizer que um ajuste conferido está certo | `aprovar_ajuste` |
+| desistir de um pedido | `descartar_ajuste` |
+
+Em todas, mostre à pessoa a `mensagem` da resposta como veio: ela traz a situação da fila (quantos ajustes estão abertos, em execução, na fila e aguardando a aprovação dela) e, para ajuste no ambiente de desenvolvimento, se ele depende do que está em validação ou é independente.
+
+## Pedir: monte o pedido antes de chamar
 
 Pergunte o que faltar, um item por vez, e mostre o pedido montado para a pessoa confirmar:
 
@@ -24,12 +34,22 @@ Muda: <o que muda, com exemplo>
 Não muda: <o que continua igual>
 ```
 
+Mostre o número do pedido (`tk`) junto da `mensagem`.
+
+## Corrigir, aprovar e descartar
+
+Os três pedem o número do pedido (`tk`). Se a pessoa não souber, chame `ver_andamento` e confirme com ela qual é.
+
+- **Corrigir** vale para ajuste que já está no ambiente de desenvolvimento e precisa mudar. Monte o `texto` como no pedido (o que está errado e como deve ficar, com exemplo, e o que não muda). `tela` só se a correção for em outra tela. A correção é uma nova versão sobre a atual e não ocupa vaga nova: prefira corrigir a descartar e pedir de novo.
+- **Aprovar** só depois que a pessoa conferiu o ajuste no ambiente de desenvolvimento e disse que está certo. Confirme antes: aprovar não se desfaz por aqui. O ajuste aprovado vai para a revisão da Largacha e entra em produção num próximo corte, não na hora.
+- **Descartar** tira o ajuste do ambiente de desenvolvimento e libera a vaga. Confirme antes. Não vale para ajuste em execução no momento: espere ele chegar ao ambiente de desenvolvimento.
+
+## Limites
+
+Há um limite de ajustes abertos ao mesmo tempo e um ajuste é executado por vez. Se a resposta disser que o limite foi atingido, explique que é preciso aprovar ou descartar um dos abertos antes de pedir outro.
+
 ## Alcance
 
 Entram telas e aparência. Mudança em dados, cadastros, regras de cálculo ou integrações não entra por aqui: diga que isso é com a Largacha, diretamente.
 
-## Depois de chamar
-
-Mostre à pessoa o número do pedido (`tk`) e a `mensagem` da resposta, que traz a situação da fila dela: quantos ajustes estão abertos, em execução, na fila e aguardando a aprovação dela. Há um limite de ajustes abertos ao mesmo tempo; se a resposta disser que o limite foi atingido, explique que é preciso aprovar ou descartar um dos abertos antes de pedir outro.
-
-Se a tool não aparecer ou recusar o acesso, a credencial do plugin pode estar errada ou sem permissão para pedir ajustes: oriente a pessoa a falar com a Largacha.
+Se uma tool não aparecer ou recusar o acesso, a credencial pode estar errada ou sem permissão: oriente a pessoa a falar com a Largacha.

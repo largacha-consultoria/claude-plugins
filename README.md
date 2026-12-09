@@ -1,6 +1,6 @@
 # Plugins da Largacha para o Claude
 
-Marketplace de plugins do Claude Code mantido pela Largacha Consultoria. Hoje tem um plugin, `largacha`, que liga o seu Claude à porta da Largacha do seu engajamento: um servidor MCP remoto em `porta.largacha.com.br`, atrás de controle de acesso. Pela porta você pede ajustes no sistema que a Largacha mantém para você e acompanha a sua fila.
+Marketplace de plugins do Claude Code mantido pela Largacha Consultoria. Hoje tem um plugin, `largacha`, que liga o seu Claude à porta da Largacha do seu engajamento: um servidor MCP remoto em `porta.largacha.com.br`, atrás de controle de acesso. Pela porta você pede ajustes no sistema que a Largacha mantém para você, acompanha a sua fila e aprova, corrige ou descarta o que ficou pronto.
 
 O pacote não guarda nenhuma credencial. Na ativação o Claude pede três valores, que a Largacha entrega pelo cofre:
 
@@ -24,7 +24,7 @@ No conector, o Client Secret fica guardado na sua conta do Claude, não na sua m
 
 ## Pelo plugin, no Claude Code
 
-O plugin traz também a skill `pedir-ajuste`, que ensina o Claude a montar o pedido. Nele o Client Secret fica no armazenamento seguro da sua máquina.
+O plugin traz também a skill `pedir-ajuste`, que ensina o Claude a montar o pedido e a aprovar, corrigir ou descartar um ajuste. Nele o Client Secret fica no armazenamento seguro da sua máquina.
 
 ### Instalar
 
