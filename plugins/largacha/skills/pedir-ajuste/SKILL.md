@@ -24,6 +24,16 @@ Muda: <o que muda, com exemplo>
 Não muda: <o que continua igual>
 ```
 
+## Se a pessoa mandou um print
+
+A tool não recebe imagem: não tente enviar a imagem nem o arquivo. Descreva o print em texto, no fim do `texto`, numa seção própria:
+
+```
+Print (descrito): <o que o print mostra de relevante para o ajuste>
+```
+
+Descreva a tela, os elementos envolvidos, os rótulos e valores visíveis e a posição do que deve mudar, de modo que quem não vê a imagem entenda. Mostre a descrição à pessoa junto com o pedido, para ela confirmar que é isso que o print mostra.
+
 ## Alcance
 
 Entram telas e aparência. Mudança em dados, cadastros, regras de cálculo ou integrações não entra por aqui: diga que isso é com a Largacha, diretamente.
